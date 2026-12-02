@@ -7,7 +7,8 @@ return {
     keymap = {
       -- Tab accepts the selected item (like VSCode)
       preset = "super-tab",
-      ["<CR>"] = { "accept", "fallback" },
+      -- ["<CR>"] = false,
+      -- ["<C-y>"] = { "accept", "fallback" },
     },
     completion = {
       trigger = { show_in_snippet = false },
