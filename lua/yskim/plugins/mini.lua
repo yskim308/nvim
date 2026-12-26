@@ -5,7 +5,6 @@ return {
   lazy = false,
   config = function()
     require("mini.ai").setup()
-    require("mini.pairs").setup()
     require("mini.icons").setup()
     require("mini.icons").mock_nvim_web_devicons()
     require("mini.surround").setup({
