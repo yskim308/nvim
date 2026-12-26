@@ -23,9 +23,12 @@ return {
   lazy = false,
   dependencies = {
     "saghen/blink.cmp",
-    { "antosha417/nvim-lsp-file-operations", config = true },
   },
   config = function()
+    vim.lsp.config("*", {
+      capabilities = require("blink.cmp").get_lsp_capabilities(),
+    })
+
     for server, config in pairs(servers) do
       vim.lsp.config(server, config)
     end
@@ -44,7 +47,7 @@ return {
         map({ "n", "x" }, "<leader>ca", vim.lsp.buf.code_action, "Code actions")
         map("n", "<leader>d", vim.diagnostic.open_float, "Show line diagnostics")
         map("n", "K", vim.lsp.buf.hover, "Show documentation for what is under cursor")
-        map("n", "<leader>rs", ":LspRestart<CR>", "Restart LSP")
+        map("n", "<leader>rs", "<cmd>lsp restart<CR>", "Restart LSP")
       end,
     })
   end,
