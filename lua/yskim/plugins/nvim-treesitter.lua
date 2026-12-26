@@ -42,8 +42,18 @@ return {
     vim.treesitter.language.register("latex", "tex")
     vim.treesitter.language.register("tsx", "typescriptreact")
 
-    require("nvim-treesitter").setup()
-    require("nvim-treesitter").install(parsers)
+    local ts = require("nvim-treesitter")
+    ts.setup()
+
+    local installed = ts.get_installed()
+    local missing = vim.iter(parsers)
+      :filter(function(parser)
+        return not vim.tbl_contains(installed, parser)
+      end)
+      :totable()
+    if #missing > 0 then
+      ts.install(missing)
+    end
 
     local install_group = vim.api.nvim_create_augroup("TreesitterStart", { clear = true })
     vim.api.nvim_create_autocmd("FileType", {
