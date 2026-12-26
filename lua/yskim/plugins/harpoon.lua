@@ -1,41 +1,55 @@
--- lua/plugins/harpoon.lua
 return {
   "ThePrimeagen/harpoon",
   branch = "harpoon2",
   dependencies = {
     "nvim-lua/plenary.nvim",
   },
-  config = function()
-    local harpoon = require("harpoon")
-    local map = vim.keymap.set
-    local opts = { silent = true }
+  keys = function()
+    local keys = {
+      {
+        "<leader>a",
+        function()
+          require("harpoon"):list():add()
+        end,
+        desc = "Harpoon add file",
+      },
+      {
+        "<leader>h",
+        function()
+          local harpoon = require("harpoon")
+          harpoon.ui:toggle_quick_menu(harpoon:list())
+        end,
+        desc = "Harpoon quick menu",
+      },
+      {
+        "<C-S-P>",
+        function()
+          require("harpoon"):list():prev()
+        end,
+        desc = "Harpoon prev file",
+      },
+      {
+        "<C-S-N>",
+        function()
+          require("harpoon"):list():next()
+        end,
+        desc = "Harpoon next file",
+      },
+    }
 
-    -- Required Harpoon setup
-    harpoon:setup()
-
-    -- Add current file to Harpoon
-    map("n", "<leader>a", function()
-      harpoon:list():add()
-    end, opts)
-
-    -- Toggle quick menu
-    map("n", "<leader>h", function()
-      harpoon.ui:toggle_quick_menu(harpoon:list())
-    end, opts)
-
-    -- Jump to file slots dynamically (1–9)
     for i = 1, 9 do
-      map("n", string.format("<leader>%d", i), function()
-        harpoon:list():select(i)
-      end, opts)
+      table.insert(keys, {
+        string.format("<leader>%d", i),
+        function()
+          require("harpoon"):list():select(i)
+        end,
+        desc = string.format("Harpoon file %d", i),
+      })
     end
 
-    -- Cycle through files
-    map("n", "<C-S-P>", function()
-      harpoon:list():prev()
-    end, opts)
-    map("n", "<C-S-N>", function()
-      harpoon:list():next()
-    end, opts)
+    return keys
+  end,
+  config = function()
+    require("harpoon"):setup()
   end,
 }
