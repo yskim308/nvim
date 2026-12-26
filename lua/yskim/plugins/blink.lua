@@ -1,6 +1,5 @@
 return {
   "saghen/blink.cmp",
-  event = { "InsertEnter", "CmdlineEnter" },
   version = "1.*",
   dependencies = { "rafamadriz/friendly-snippets" },
   opts = {
@@ -14,6 +13,7 @@ return {
       trigger = { show_in_snippet = false },
     },
     sources = {
+      default = { "lazydev", "lsp", "path", "snippets" },
       -- Only auto-show for normal typing after 2 characters. Manual triggers
       -- and LSP trigger characters still work immediately.
       min_keyword_length = function(ctx)
@@ -23,6 +23,11 @@ return {
         return 2
       end,
       providers = {
+        lazydev = {
+          name = "LazyDev",
+          module = "lazydev.integrations.blink",
+          score_offset = 100,
+        },
         -- No regular buffer-word completions; LSP/path/snippets only.
         buffer = { enabled = false },
       },
