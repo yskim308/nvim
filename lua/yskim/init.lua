@@ -12,7 +12,6 @@ vim.opt.relativenumber = true
 
 vim.opt.clipboard = "unnamedplus"
 vim.opt.wrap = true
-vim.opt.termguicolors = true
 
 vim.keymap.set("n", "<C-h>", "<C-w>h")
 vim.keymap.set("n", "<C-j>", "<C-w>j")
