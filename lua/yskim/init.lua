@@ -32,3 +32,13 @@ vim.o.laststatus = 2
 --     vim.diagnostic.open_float(nil, { focus = false })
 --   end,
 -- })
+
+vim.opt.swapfile = false
+
+-- Reload buffers changed on disk (e.g. by an LLM or another editor).
+-- Only unmodified buffers are reloaded; modified ones just get a W11 warning.
+vim.o.autoread = true
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold" }, {
+  group = vim.api.nvim_create_augroup("yskim_autoread", { clear = true }),
+  command = "silent! checktime",
+})
